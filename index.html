@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Special 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:black;
+color:white;
+overflow:hidden;
+}
+
+/* LOCK SCREEN */
+
+#lockScreen{
+position:fixed;
+width:100%;
+height:100vh;
+background:linear-gradient(135deg,#ff0066,#ff4d88);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+#lockScreen input{
+padding:10px;
+border:none;
+border-radius:20px;
+text-align:center;
+}
+
+#lockScreen button{
+margin-top:10px;
+padding:8px 20px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff0066;
+font-weight:bold;
+}
+
+/* MAIN */
+
+#mainContent{
+display:none;
+height:100vh;
+overflow-y:auto;
+}
+
+/* SECTION */
+
+.section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:linear-gradient(to bottom,#000000,#1a1a1a);
+}
+
+.section img{
+width:90%;
+max-width:380px;
+height:85vh;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+margin-bottom:20px;
+}
+
+.quote{
+font-size:18px;
+}
+
+/* HEART FLOAT */
+
+.heart{
+position:fixed;
+bottom:-10px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* PROPOSAL */
+
+.proposal-box{
+background:rgba(0,0,0,0.6);
+padding:25px;
+border-radius:20px;
+}
+
+.btn{
+padding:10px 20px;
+border:none;
+border-radius:30px;
+margin:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff0066;
+color:white;
+}
+
+#no{
+background:white;
+color:#ff0066;
+position:relative;
+}
+
+/* Celebration */
+
+#celebration{
+display:none;
+flex-direction:column;
+align-items:center;
+margin-top:20px;
+}
+
+/* Confetti */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(360deg);
+}
+}
+
+/* Hug Animation */
+
+.hug{
+font-size:70px;
+animation:hugMove 1s infinite alternate;
+}
+
+@keyframes hugMove{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+/* FINAL I LOVE YOU SCREEN */
+
+#finalScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:black;
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+#finalScreen h1{
+font-size:40px;
+color:#ff0066;
+text-align:center;
+animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ff0066;}
+to{text-shadow:0 0 30px #ff3399,0 0 50px #ff0066;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+<h2>Enter Password 🔒</h2>
+<input type="password" id="password">
+<button onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<div id="mainContent">
+
+<div class="section">
+<img src="https://i.postimg.cc/3Jbv8ZN4/pic1.jpg">
+<h1>Dear Rashi ❤️</h1>
+<p class="quote">Happy Valentine's Day My Love 💕</p>
+</div>
+
+<div class="section">
+<img src="https://i.postimg.cc/g2ZnYFfJ/pic3.jpg">
+<p class="quote">"Tum meri duniya ho 💖"</p>
+</div>
+
+<div class="section">
+<img src="https://i.postimg.cc/jjyK1RBf/pic2.jpg">
+<p class="quote">"Har pal tumhare saath special hai ✨"</p>
+</div>
+
+<div class="section">
+<img src="https://i.postimg.cc/zvvG69Cq/pic4.jpg">
+<p class="quote">"Forever tum, forever hum ❤️"</p>
+</div>
+
+<div class="section">
+<div class="proposal-box">
+<h2>Will You Be Mine Forever? 💍</h2>
+<button class="btn" id="yes" onclick="sayYes()">YES ❤️</button>
+<button class="btn" id="no" onmouseover="moveNo()">NO 💔</button>
+
+<div id="celebration">
+<div class="hug">💑</div>
+<h2>She Said YESSSS!!! 💖🎉</h2>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="finalScreen">
+<h1>I LOVE YOU RASHI ❤️</h1>
+</div>
+
+<script>
+
+function unlock(){
+let pass=document.getElementById("password").value.trim();
+if(pass==="1103"){
+document.getElementById("lockScreen").style.display="none";
+document.getElementById("mainContent").style.display="block";
+}else{
+alert("Wrong Password 💔");
+}
+}
+
+/* Floating Hearts */
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+heart.style.animationDuration=Math.random()*3+3+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* NO BUTTON MOVE */
+
+function moveNo(){
+let btn=document.getElementById("no");
+btn.style.position="absolute";
+btn.style.top=Math.random()*200+"px";
+btn.style.left=Math.random()*200+"px";
+}
+
+/* YES CLICK */
+
+function sayYes(){
+
+document.getElementById("celebration").style.display="flex";
+
+/* Confetti */
+for(let i=0;i<80;i++){
+let conf=document.createElement("div");
+conf.classList.add("confetti");
+conf.style.left=Math.random()*100+"vw";
+conf.style.backgroundColor=
+["#ff0","#f0f","#0ff","#ff0066","#00ff99"][Math.floor(Math.random()*5)];
+conf.style.animationDuration=Math.random()*3+2+"s";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),3000);
+}
+
+/* Show Final Screen After 3 Seconds */
+setTimeout(()=>{
+document.getElementById("finalScreen").style.display="flex";
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>
